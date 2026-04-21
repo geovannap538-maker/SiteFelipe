@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contagem Regressiva</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="photo-rain hidden" id="photoRain"></div>
+
+  <div class="container">
+
+    <div class="heart">❤</div>
+
+    <h1 id="mainTitle">Quando demos nosso primeiro beijo?</h1>
+
+    <div class="code-box" id="code-box">
+      <input type="date" id="codeInput">
+      <button onclick="checkCode()">Entrar</button>
+    </div>
+
+    <div id="hiddenContent" class="hidden" style="display: none;">
+
+      <div class="countdown" id="countdown"></div>
+
+      <div class="text">
+        Então finalmente estamos rumo aos 1 ano, parece tão rapido nao? Tipo, ate ontem eu estava tremendo pq 
+        iria te beijar e hoje estou fazendo 1 ano beijando a mesma pessoa? Foi incrivel esse momento junto com vc, 
+        e surpreendentemente nao me arrependo de nada, estar vivendo tudo isso com vc, vamos para essa contagem, a nossa 
+        ultima contagem para esse momento chegar. <br>
+        Eu te amo meu piteeel <br>
+        Ass: seu bobbie gods
+      </div>
+
+      <div class="album">
+        <img src="https://i.scdn.co/image/ab67616d0000b27313732562583612998ebbdcfc">
+
+        <div class="music">
+          <audio controls>
+            <source src="music/musga.mpeg" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+const photos = [
+  "imgs/1.jpeg","imgs/2.jpeg","imgs/3.jpeg","imgs/4.jpeg",
+  "imgs/5.jpeg","imgs/6.jpeg","imgs/7.jpeg","imgs/8.jpeg",
+  "imgs/9.jpeg","imgs/10.jpeg","imgs/11.jpeg","imgs/12.jpeg",
+  "imgs/13.jpeg","imgs/14.jpeg"
+];
+
+const correctCode = "2025-05-31";
+
+let countdownStarted = false;
+
+// ================= FOTO CAINDO =================
+function createPhotoRain() {
+  const container = document.getElementById("photoRain");
+
+  photos.forEach((src) => {
+    const img = document.createElement("img");
+    img.src = src;
+
+    img.style.left = Math.random() * 100 + "%";
+    img.style.animationDuration = (6 + Math.random() * 4) + "s";
+    img.style.animationDelay = Math.random() * 5 + "s";
+
+    container.appendChild(img);
+  });
+}
+
+// ================= CONTADOR =================
+const targetDate = new Date(2026, 4, 21, 23, 59, 59);
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = targetDate - now;
+
+  if (distance < 0) {
+    document.getElementById("countdown").innerHTML = "Chegou o nosso dia! 💙";
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById("countdown").innerHTML = `
+    <div class="time-box"><span class="number">${days}</span><span class="label">DIAS</span></div>
+    <div class="time-box"><span class="number">${hours}</span><span class="label">H</span></div>
+    <div class="time-box"><span class="number">${minutes}</span><span class="label">M</span></div>
+    <div class="time-box"><span class="number">${seconds}</span><span class="label">S</span></div>
+  `;
+}
+
+// ================= VALIDAÇÃO =================
+function checkCode() {
+  const input = document.getElementById("codeInput").value;
+
+  if (input === correctCode) {
+    const codeBox = document.getElementById("code-box");
+    const content = document.getElementById("hiddenContent");
+    const title = document.getElementById("mainTitle");
+    const rain = document.getElementById("photoRain");
+
+    createPhotoRain();
+
+    codeBox.classList.add("hidden");
+
+    setTimeout(() => {
+      codeBox.style.display = "none";
+
+      title.innerText = "Contagem regressiva...";
+
+      content.style.display = "block";
+      content.classList.remove("hidden");
+      content.classList.add("show");
+
+      rain.classList.remove("hidden");
+      rain.classList.add("show");
+
+      if (!countdownStarted) {
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        countdownStarted = true;
+      }
+
+    }, 500);
+
+  } else {
+    alert("Você esqueceu?!?!?!");
+  }
+}
+</script>
+
+</body>
+</html>
