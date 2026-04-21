@@ -19,7 +19,9 @@
 
     <div class="code-box" id="code-box">
       <input type="date" id="codeInput">
-      <button onclick="checkCode()">Entrar</button>
+      <button onclick="checkCode()">Entrar</button> <br>
+      <span  id="texto"></span>
+
     </div>
 
     <div id="hiddenContent" class="hidden" style="display: none;">
@@ -56,7 +58,7 @@ const photos = [
   "imgs/13.jpeg","imgs/14.jpeg"
 ];
 
-const correctCode = "2025-05-31";
+const correctCode = "2025-05-30";
 
 let countdownStarted = false;
 
@@ -142,7 +144,7 @@ function checkCode() {
     }, 500);
 
   } else {
-    alert("Você esqueceu?!?!?!");
+    texto.innerHTML = "Você esqueceu?!?!?!";
   }
 }
 </script>
