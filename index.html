@@ -68,7 +68,13 @@ function createPhotoRain() {
     const img = document.createElement("img");
     img.src = src;
 
-    img.style.left = Math.random() * 100 + "%";
+    const side = Math.random() < 0.5 ? "left" : "right";
+
+if (side === "left") {
+  img.style.left = Math.random() * 15 + "%"; // só lado esquerdo
+} else {
+  img.style.left = (85 + Math.random() * 15) + "%"; // só lado direito
+}
     img.style.animationDuration = (6 + Math.random() * 4) + "s";
     img.style.animationDelay = Math.random() * 5 + "s";
 
